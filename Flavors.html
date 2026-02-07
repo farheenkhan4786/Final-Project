@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Flavors | Ice Cream Planet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <h1><a href="index.html" style="color:inherit; text-decoration:none">🍦 Ice Cream Planet</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Flavors.html">Flavors</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Login.html">Sign In</a>
+      <a href="Signup.html">Sign Up</a>
+      <a href="#" onclick="toggleCart(event)" style="position: relative;">🛒 Cart <span id="cart-count" class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: Rs. <span id="cart-total">0.00</span></strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flavors Page Header -->
+  <section class="flavors-hero">
+    <div class="flavors-hero-text">
+      <h1>Explore Our Flavors</h1>
+      <p>Discover our delicious collection of handcrafted ice cream flavors</p>
+    </div>
+  </section>
+
+  <!-- All Flavors -->
+  <section class="all-flavors">
+    <h2>All Flavors</h2>
+    <div class="flavor-grid">
+
+      <div class="flavor-card">
+        <img src="./ASSETS/VANILA.jpg" alt="Vanilla Ice Cream">
+        <h3>Vanilla Star</h3>
+        <p>Classic & creamy delight</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,500</p>
+          <p class="description">Our signature vanilla ice cream made with real vanilla beans and premium cream. Perfect for any occasion.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Vanilla Star', 1500)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/chocolate2.jpg" alt="Chocolate Ice Cream">
+        <h3>Chocolate Moon</h3>
+        <p>Rich & indulgent</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,650</p>
+          <p class="description">Decadent chocolate ice cream made with dark chocolate. A chocolate lover's dream in every spoonful.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Chocolate Moon', 1650)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./ASSETS/STOBERRY.jpg" alt="Strawberry Ice Cream">
+        <h3>Strawberry Comet</h3>
+        <p>Fresh & fruity</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,500</p>
+          <p class="description">Fresh strawberry ice cream made with real strawberries. Refreshing and naturally sweet.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Strawberry Comet', 1500)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/Mint3.jpg" alt="Mint Choco Ice Cream">
+        <h3>Mint Galaxy</h3>
+        <p>Cool & refreshing</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,550</p>
+          <p class="description">Refreshing mint ice cream with dark chocolate chips. A cool cosmic experience.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Mint Galaxy', 1550)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/Caramel1.jpg" alt="Caramel Ice Cream">
+        <h3>Caramel Nebula</h3>
+        <p>Sweet & smooth</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,650</p>
+          <p class="description">Smooth caramel ice cream with a rich, buttery flavor. Irresistibly delicious.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Caramel Nebula', 1650)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/Mango2.jpg" alt="Mango Ice Cream">
+        <h3>Mango Orbit</h3>
+        <p>Tropical & vibrant</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,700</p>
+          <p class="description">Tropical mango ice cream with a burst of fresh flavor. Summer in every scoop.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Mango Orbit', 1700)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/pistachio1.jpg" alt="Pistachio Ice Cream">
+        <h3>Pistachio Paradise</h3>
+        <p>Nutty & creamy</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,800</p>
+          <p class="description">Premium pistachio ice cream with a distinct nutty flavor. A luxurious treat for sophisticated tastes.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Pistachio Paradise', 1800)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./jpg/Cookies2.jpg" alt="Cookies & Cream Ice Cream">
+        <h3>Cookies & Cosmos</h3>
+        <p>Sweet & crunchy</p>
+        <div class="flavor-details">
+          <p class="price">Rs. 1,850</p>
+          <p class="description">Creamy vanilla ice cream loaded with crunchy cookie pieces. A delightful mix of textures.</p>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Cookies & Cosmos', 1850)">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-choose">
+    <h2>Why Choose Ice Cream Planet?</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>🎯 Premium Quality</h3>
+        <p>Made with the finest ingredients and no artificial flavors</p>
+      </div>
+      <div class="feature">
+        <h3>❄️ Fresh & Cold</h3>
+        <p>Freshly made and kept at the perfect temperature</p>
+      </div>
+      <div class="feature">
+        <h3>🚀 Fast Delivery</h3>
+        <p>Quick checkout and fast delivery to your doorstep</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Ice Cream Planet</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(flavor, price) {
+      cart.push({ flavor, price });
+      updateCartDisplay();
+      showCartNotification(`${flavor} added to cart!`);
+    }
+
+    function updateCartDisplay() {
+      document.getElementById('cart-count').textContent = cart.length;
+      
+      const cartItemsDiv = document.getElementById('cart-items');
+      const cartTotalSpan = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+        cartTotalSpan.textContent = '0.00';
+      } else {
+        let html = '<ul class="cart-list">';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+          html += `
+            <li class="cart-item">
+              <span>${item.flavor}</span>
+              <span>Rs. ${item.price}</span>
+              <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+            </li>
+          `;
+          total += item.price;
+        });
+        
+        html += '</ul>';
+        cartItemsDiv.innerHTML = html;
+        cartTotalSpan.textContent = total.toFixed(2);
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartDisplay();
+    }
+
+    function toggleCart(event) {
+      if (event) event.preventDefault();
+      const modal = document.getElementById('cart-modal');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function showCartNotification(message) {
+      const oldNotif = document.querySelector('.cart-notification');
+      if (oldNotif) oldNotif.remove();
+      
+      const notif = document.createElement('div');
+      notif.className = 'cart-notification';
+      notif.textContent = message;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => notif.remove(), 2000);
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert(`Proceeding to checkout with ${cart.length} item(s)!`);
+    }
+
+    document.addEventListener('click', (event) => {
+      const modal = document.getElementById('cart-modal');
+      if (!event.target.closest('.cart-modal') && !event.target.closest('a[onclick*="toggleCart"]')) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

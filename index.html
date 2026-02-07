@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <title>Ice Cream Planet</title>
+  <link rel="stylesheet" href="style.css" />
+ 
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <h1><a href="index.html" style="color:inherit; text-decoration:none">🍦 Ice Cream Planet</a></h1>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="nav-menu" class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="Flavors.html">Flavors</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Login.html">Sign In</a>
+      <a href="Signup.html">Sign Up</a>
+      <a href="#" onclick="toggleCart(event)" style="position: relative;">🛒 Cart <span id="cart-count" class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: Rs. <span id="cart-total">0.00</span></strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h2>A Universe of Flavors</h2>
+      <p>Handcrafted ice creams made to melt hearts.</p>
+      <button onclick="window.location.href='#flavors'">Explore Flavors</button>
+
+  
+    
+
+    </div>
+  </section>
+
+  <!-- Flavors -->
+  <section id="flavors" class="flavors">
+    <h2>Popular Flavors</h2>
+    <div class="flavor-grid">
+
+      <div class="flavor-card">
+        <img src="./ASSETS/VANILA.jpg" alt="Vanilla Ice Cream">
+        <h3>Vanilla Star</h3>
+        <p>Classic & creamy delight</p>
+        <button class="add-to-cart" onclick="addToCart('Vanilla Star', 1500)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./ASSETS/MAIN.jpg" alt="Chocolate Ice Cream">
+        <h3>Chocolate Moon</h3>
+        <p>Rich & indulgent</p>
+        <button class="add-to-cart" onclick="addToCart('Chocolate Moon', 1650)">Add to Cart</button>
+      </div>
+
+      <div class="flavor-card">
+        <img src="./ASSETS/STOBERRY.jpg" alt="Strawberry Ice Cream">
+        <h3>Strawberry Comet</h3>
+        <p>Fresh & fruity</p>
+        <button class="add-to-cart" onclick="addToCart('Strawberry Comet', 1500)">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="about-content">
+      <img src="./ASSETS/Artboard 2.png" alt="Ice Cream Shop">
+      <div>
+        <h2>About Ice Cream Planet</h2>
+        <p>
+          We believe ice cream should be fun, magical, and unforgettable.
+          Every scoop is made with love, premium ingredients, and a little
+          cosmic inspiration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Visit Our Planet</h2>
+    <p>📍 Somewhere in the Milky Way<br>📞 +123 456 789</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Ice Cream Planet </p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function toggleMenu() {
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('nav-menu');
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    }
+
+    // Close menu when a link is clicked
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('#nav-menu a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          document.getElementById('hamburger').classList.remove('active');
+          document.getElementById('nav-menu').classList.remove('active');
+        });
+      });
+    });
+
+    function addToCart(flavor, price) {
+      cart.push({ flavor, price });
+      updateCartDisplay();
+      showCartNotification(`${flavor} added to cart!`);
+    }
+
+    function updateCartDisplay() {
+      document.getElementById('cart-count').textContent = cart.length;
+      
+      const cartItemsDiv = document.getElementById('cart-items');
+      const cartTotalSpan = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+        cartTotalSpan.textContent = '0.00';
+      } else {
+        let html = '<ul class="cart-list">';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+          html += `
+            <li class="cart-item">
+              <span>${item.flavor}</span>
+              <span>Rs. ${item.price}</span>
+              <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+            </li>
+          `;
+          total += item.price;
+        });
+        
+        html += '</ul>';
+        cartItemsDiv.innerHTML = html;
+        cartTotalSpan.textContent = total.toFixed(2);
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartDisplay();
+    }
+
+    function toggleCart(event) {
+      if (event) event.preventDefault();
+      const modal = document.getElementById('cart-modal');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function showCartNotification(message) {
+      const oldNotif = document.querySelector('.cart-notification');
+      if (oldNotif) oldNotif.remove();
+      
+      const notif = document.createElement('div');
+      notif.className = 'cart-notification';
+      notif.textContent = message;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => notif.remove(), 2000);
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert(`Proceeding to checkout with ${cart.length} item(s)!`);
+    }
+
+    document.addEventListener('click', (event) => {
+      const modal = document.getElementById('cart-modal');
+      if (!event.target.closest('.cart-modal') && !event.target.closest('a[onclick*="toggleCart"]')) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

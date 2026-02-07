@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Ice Cream Planet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <h1><a href="index.html" style="color:inherit; text-decoration:none">🍦 Ice Cream Planet</a></h1>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="nav-menu" class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="Flavors.html">Flavors</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Login.html">Sign In</a>
+      <a href="Signup.html">Sign Up</a>
+      <a href="#" onclick="toggleCart(event)" style="position: relative;">🛒 Cart <span id="cart-count" class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: Rs. <span id="cart-total">0.00</span></strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal About Hero -->
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <h1>About Ice Cream Planet</h1>
+      <p>Handcrafted natural ice cream made with care in Karachi.</p>
+    </div>
+  </section>
+
+  <!-- Simple About -->
+  <section class="about">
+    <div class="about-content" style="max-width:800px;margin:40px auto;text-align:center;">
+      <p>We make small-batch ice cream using quality, natural ingredients. Our focus is simple: great taste, fresh ingredients, and warm service.</p>
+      <p style="margin-top:18px;"><a href="index.html">← Back to Home</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Ice Cream Planet</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(flavor, price) {
+      cart.push({ flavor, price });
+      updateCartDisplay();
+      showCartNotification(`${flavor} added to cart!`);
+    }
+
+    function updateCartDisplay() {
+      document.getElementById('cart-count').textContent = cart.length;
+      
+      const cartItemsDiv = document.getElementById('cart-items');
+      const cartTotalSpan = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+        cartTotalSpan.textContent = '0.00';
+      } else {
+        let html = '<ul class="cart-list">';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+          html += `
+            <li class="cart-item">
+              <span>${item.flavor}</span>
+              <span>Rs. ${item.price}</span>
+              <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+            </li>
+          `;
+          total += item.price;
+        });
+        
+        html += '</ul>';
+        cartItemsDiv.innerHTML = html;
+        cartTotalSpan.textContent = total.toFixed(2);
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartDisplay();
+    }
+
+    function toggleCart(event) {
+      if (event) event.preventDefault();
+      const modal = document.getElementById('cart-modal');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function showCartNotification(message) {
+      const oldNotif = document.querySelector('.cart-notification');
+      if (oldNotif) oldNotif.remove();
+      
+      const notif = document.createElement('div');
+      notif.className = 'cart-notification';
+      notif.textContent = message;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => notif.remove(), 2000);
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert(`Proceeding to checkout with ${cart.length} item(s)!`);
+    }
+
+    document.addEventListener('click', (event) => {
+      const modal = document.getElementById('cart-modal');
+      if (!event.target.closest('.cart-modal') && !event.target.closest('a[onclick*="toggleCart"]')) {
+        modal.style.display = 'none';
+      }
+    });
+
+    function toggleMenu() {
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav-menu');
+      if (hamburger) hamburger.classList.toggle('active');
+      if (nav) nav.classList.toggle('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#nav-menu a').forEach(a => {
+        a.addEventListener('click', () => {
+          const nav = document.getElementById('nav-menu');
+          const hamburger = document.getElementById('hamburger');
+          if (nav && nav.classList.contains('active')) {
+            nav.classList.remove('active');
+          }
+          if (hamburger && hamburger.classList.contains('active')) {
+            hamburger.classList.remove('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
